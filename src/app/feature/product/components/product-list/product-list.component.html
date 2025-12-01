@@ -1,8 +1,9 @@
-
-<div style="max-width: 50rem;">
-  <button (click)="toggle()">
+  <button 
+  style="margin-bottom: 12px;" (click)="toggle()">
       Switch to {{ themeService.currentTheme() === 'light' ? 'Dark' : 'Light' }} Mode
     </button>
+<div style="max-width: 50rem;">
+
   <app-dynamic-table-container
     [columns]="columns()"
     [paginateData]="paginatedData()"
