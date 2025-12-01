@@ -1,0 +1,17 @@
+
+<app-dynamic-table-filter (filterChange)="filterChange($event)"  >
+
+</app-dynamic-table-filter>
+
+<app-dynamic-table-header [columns]="columns()" (sortChange)="sortChanges($event)"></app-dynamic-table-header>
+
+<app-dynamic-table-body [columns]="columns()" [data]="paginateData()">
+
+</app-dynamic-table-body>
+
+<app-dynamic-table-pagination
+    [length]="length()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    (pageChange)="pageChange($event)">
+</app-dynamic-table-pagination>

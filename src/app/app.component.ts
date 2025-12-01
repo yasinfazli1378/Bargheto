@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ProductListComponent } from "./feature/product/components/product-list/product-list.component";
+import { DynamicTableContainerComponent } from "./shared/table/components/dynamic-table-container/dynamic-table-container.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [ProductListComponent, DynamicTableContainerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

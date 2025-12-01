@@ -1,0 +1,24 @@
+<table mat-table [dataSource]="[]">
+
+  @for (column of columns(); track column.field) {
+  <ng-container [matColumnDef]="column.field">
+    <th mat-header-cell *matHeaderCellDef (click)="sort(column.field)" class="cursor-pointer">
+
+      {{ column.title }}
+      @if(currentSort.sortField === column.field && currentSort.sortDirection === 'asc')
+      { <span class="sort">↑</span>}
+
+      @if(currentSort.sortField === column.field && currentSort.sortDirection === 'desc'){ <span
+        class="sort">↓</span>
+      }
+      @else if(currentSort.sortField != column.field ) {
+        <span
+        class="sort">↑↓</span>
+      }
+
+    </th>
+  </ng-container>
+  }
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+</table>
