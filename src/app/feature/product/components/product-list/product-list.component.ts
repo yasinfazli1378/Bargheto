@@ -76,4 +76,8 @@ export class ProductListComponent {
    toggle() {
     this.themeService.toggleTheme();
   }
+
+  openDetails(detail:IProduct){
+    debugger
+  }
 }

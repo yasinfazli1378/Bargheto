@@ -4,7 +4,7 @@
 
 <app-dynamic-table-header [columns]="columns()" (sortChange)="sortChanges($event)"></app-dynamic-table-header>
 
-<app-dynamic-table-body [columns]="columns()" [data]="paginateData()">
+<app-dynamic-table-body [columns]="columns()" [data]="paginateData()" (onRowClick)="onRowClick($event)">
 
 </app-dynamic-table-body>
 

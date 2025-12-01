@@ -12,6 +12,7 @@
     [pageSize]="state().pageSize"
     (filterChangeEmit)="updateState({ filter: $event })"
     (sortChangesEmit)="updateStateSort($event)"
+    (onRowClickEmit)="openDetails($event)"
     (pageChangeEmit)="updateState($event)">
   </app-dynamic-table-container>
 </div>

@@ -2,7 +2,7 @@
 
   @for (column of columns(); track column.field) {
   <ng-container [matColumnDef]="column.field">
-    <td mat-cell *matCellDef="let row">
+    <td (click)="rowClick(row)" mat-cell *matCellDef="let row">
   
 
       @if(column.type == 'text'){

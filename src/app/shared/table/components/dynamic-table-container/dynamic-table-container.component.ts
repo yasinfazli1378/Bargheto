@@ -11,7 +11,7 @@ import { DynamicTablePaginationComponent } from "../dynamic-table-pagination/dyn
   templateUrl: './dynamic-table-container.component.html',
   styleUrl: './dynamic-table-container.component.scss'
 })
-export class DynamicTableContainerComponent {
+export class DynamicTableContainerComponent<T> {
 
   columns = input<TableColumn[]>([]);
   paginateData = input<any>();
@@ -22,7 +22,7 @@ export class DynamicTableContainerComponent {
   pageChangeEmit = output<any>();
   filterChangeEmit = output<string>();
   sortChangesEmit = output<string>();
-
+  onRowClickEmit = output<T>()
   filterChange(filter: string) {
     this.filterChangeEmit.emit(filter);
   }
@@ -34,6 +34,10 @@ export class DynamicTableContainerComponent {
 
   sortChanges(sort: any) {
     this.sortChangesEmit.emit(sort);
+  }
+
+  onRowClick(row: T) {
+    this.onRowClickEmit.emit(row)
   }
 
 }

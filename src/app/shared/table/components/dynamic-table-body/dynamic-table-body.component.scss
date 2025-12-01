@@ -14,3 +14,11 @@ th, td {
   padding: 0 2px;
   margin: 0 2px;
 }
+
+tr {
+  cursor: pointer;
+}
+
+tr:active {
+  background-color: #ffebb8;
+}
