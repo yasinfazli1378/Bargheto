@@ -1,5 +1,4 @@
-
-<app-dynamic-table-filter (filterChange)="filterChange($event)"  >
+<app-dynamic-table-filter (filterChange)="filterChange($event)">
 
 </app-dynamic-table-filter>
 
@@ -9,9 +8,6 @@
 
 </app-dynamic-table-body>
 
-<app-dynamic-table-pagination
-    [length]="length()"
-    [pageIndex]="pageIndex()"
-    [pageSize]="pageSize()"
+<app-dynamic-table-pagination [length]="length()" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
     (pageChange)="pageChange($event)">
 </app-dynamic-table-pagination>

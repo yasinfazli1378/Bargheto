@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import {MatPaginatorModule} from '@angular/material/paginator';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-dynamic-table-pagination',
@@ -15,7 +15,7 @@ export class DynamicTablePaginationComponent {
   pageChange = output<any>();
 
 
-   onPage(e: any) {
+  onPage(e: any) {
     this.pageChange.emit({
       pageIndex: e.pageIndex,
       pageSize: e.pageSize

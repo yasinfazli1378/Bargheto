@@ -16,7 +16,7 @@ export class DynamicTableHeaderComponent {
 
   currentSort: any = { sortField: null, sortDirection: '' };
 
-   sort(sortField: string) {
+  sort(sortField: string) {
 
     let sortDirection = 'asc';
     if (this.currentSort.sortField === sortField) {
@@ -28,7 +28,7 @@ export class DynamicTableHeaderComponent {
     this.sortChange.emit(this.currentSort);
   }
 
-    get displayedColumns() {
+  get displayedColumns() {
     return this.columns().map(c => c.field);
   }
 }

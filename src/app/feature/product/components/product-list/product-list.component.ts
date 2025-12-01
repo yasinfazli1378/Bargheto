@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 
 import { DynamicTableContainerComponent } from "../../../../shared/table/components/dynamic-table-container/dynamic-table-container.component";
-import { TableColumn, TableFilter, TableState } from '../../../../shared/table/model/dynamic-table.models';
+import { TableColumn, TableState } from '../../../../shared/table/model/dynamic-table.models';
 import { ProductService } from '../../service/product.service';
 import { IProduct } from '../../model/product.model';
 
@@ -50,14 +50,13 @@ export class ProductListComponent implements OnInit {
   filteredData = computed(() => {
     let rows = this.data();
 
-    // filtering
     const f = this.state().filter?.toLowerCase();
     if (f)
       rows = rows.filter(r =>
         Object.values(r).some(v => v.toString().toLowerCase().includes(f))
       );
 
-    // sorting
+
     if (this.state().sortField) {
       rows = [...rows].sort((a: any, b: any) => {
         const field = this.state().sortField!;
@@ -72,7 +71,7 @@ export class ProductListComponent implements OnInit {
     return rows;
   });
 
-  // paginated data
+
   paginatedData = computed(() => {
     const start = this.state().pageIndex * this.state().pageSize;
     const end = start + this.state().pageSize;

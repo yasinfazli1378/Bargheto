@@ -8,12 +8,10 @@
       @if(currentSort.sortField === column.field && currentSort.sortDirection === 'asc')
       { <span class="sort">↑</span>}
 
-      @if(currentSort.sortField === column.field && currentSort.sortDirection === 'desc'){ <span
-        class="sort">↓</span>
+      @if(currentSort.sortField === column.field && currentSort.sortDirection === 'desc'){ <span class="sort">↓</span>
       }
       @else if(currentSort.sortField != column.field ) {
-        <span
-        class="sort">↑↓</span>
+      <span class="sort">↑↓</span>
       }
 
     </th>

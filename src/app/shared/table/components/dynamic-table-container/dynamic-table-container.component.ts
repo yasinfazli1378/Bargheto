@@ -27,13 +27,13 @@ export class DynamicTableContainerComponent {
     this.filterChangeEmit.emit(filter);
   }
 
-  pageChange(page: any){
-      this.pageChangeEmit.emit(page);
+  pageChange(page: any) {
+    this.pageChangeEmit.emit(page);
 
   }
 
   sortChanges(sort: any) {
-     this.sortChangesEmit.emit(sort);
-  } 
-  
+    this.sortChangesEmit.emit(sort);
+  }
+
 }

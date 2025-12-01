@@ -1,5 +1,6 @@
 <div style="max-width: 50rem;">
     <app-dynamic-table-container (filterChangeEmit)="updateState({ filter: $event })" [paginateData]="paginatedData()"
-        [columns]="columns()" [length]="filteredData().length" [pageIndex]="state().pageIndex" (sortChangesEmit)="updateStateSort($event)"
-        [pageSize]="state().pageSize" (pageChangeEmit)="updateState($event)"></app-dynamic-table-container>
+        [columns]="columns()" [length]="filteredData().length" [pageIndex]="state().pageIndex"
+        (sortChangesEmit)="updateStateSort($event)" [pageSize]="state().pageSize"
+        (pageChangeEmit)="updateState($event)"></app-dynamic-table-container>
 </div>
