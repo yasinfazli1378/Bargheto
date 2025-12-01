@@ -1,6 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 @import '@angular/material/prebuilt-themes/azure-blue.css';
-
+@import '../public/css/dark-light-mode.scss';
 html,
 body {
     height: 100%;
@@ -11,15 +11,6 @@ body {
     font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
-:root {
-    --background-color: #ffffff;
-    --text-color: #000000;
-}
-
-[data-theme="dark"] {
-    --background-color: #1e1e1e;
-    --text-color: #ffffff;
-}
 
 
 @font-face {
@@ -42,20 +33,3 @@ body * {
     
 }
 
-.mat-mdc-table {
-    background-color: var(--background-color) !important;
-    th,
-    td {
-        color: var(--text-color) !important;
-    }
-
-}
-
-.mat-mdc-paginator-container {
-    color: var(--text-color) !important;
-
-}
-
-.mdc-dialog--open .mat-mdc-dialog-surface {
-      background-color: var(--background-color) !important;
-}
