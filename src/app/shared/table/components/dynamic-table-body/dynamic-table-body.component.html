@@ -3,7 +3,23 @@
   @for (column of columns(); track column.field) {
   <ng-container [matColumnDef]="column.field">
     <td mat-cell *matCellDef="let row">
-      {{ row[column.field] }}
+  
+
+      @if(column.type == 'text'){
+        {{ row[column.field] }}
+      }
+
+      @if(column.type == 'number'){
+        {{ row[column.field] | currency}}
+      }
+
+       @if(column.type == 'tag'){
+         @for(tag of row[column.field]; track $index) {
+         <span class="tag">{{ tag.trim() }}</span>
+             }
+      }
+      
+      
     </td>
   </ng-container>
   }

@@ -1,6 +1,16 @@
+
 <div style="max-width: 50rem;">
-    <app-dynamic-table-container (filterChangeEmit)="updateState({ filter: $event })" [paginateData]="paginatedData()"
-        [columns]="columns()" [length]="filteredData().length" [pageIndex]="state().pageIndex"
-        (sortChangesEmit)="updateStateSort($event)" [pageSize]="state().pageSize"
-        (pageChangeEmit)="updateState($event)"></app-dynamic-table-container>
+  <button (click)="toggle()">
+      Switch to {{ themeService.currentTheme() === 'light' ? 'Dark' : 'Light' }} Mode
+    </button>
+  <app-dynamic-table-container
+    [columns]="columns()"
+    [paginateData]="paginatedData()"
+    [length]="filteredData().length"
+    [pageIndex]="state().pageIndex"
+    [pageSize]="state().pageSize"
+    (filterChangeEmit)="updateState({ filter: $event })"
+    (sortChangesEmit)="updateStateSort($event)"
+    (pageChangeEmit)="updateState($event)">
+  </app-dynamic-table-container>
 </div>

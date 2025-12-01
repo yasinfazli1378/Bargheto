@@ -1,0 +1,6 @@
+
+<h1 style="text-align: center;">BarghetoTasy</h1>
+<button matButton [matMenuTriggerFor]="menu">Please Open Menu And Select Products</button>
+<mat-menu  #menu="matMenu">
+  <a [routerLink]="['/products']" mat-menu-item>Products</a>
+</mat-menu>

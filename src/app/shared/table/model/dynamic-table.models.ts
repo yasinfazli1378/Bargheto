@@ -2,6 +2,7 @@ export interface TableColumn {
   field: string;
   title: string;
   width?: string;
+  type: 'text'| 'number' | 'price' | 'tag';
 }
 
 export interface TableFilter {

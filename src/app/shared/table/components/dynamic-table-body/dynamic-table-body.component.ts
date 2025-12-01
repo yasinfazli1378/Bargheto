@@ -1,10 +1,11 @@
 import { Component, input } from '@angular/core';
 import { TableColumn } from '../../model/dynamic-table.models';
 import { MatTableModule } from '@angular/material/table';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'app-dynamic-table-body',
-  imports: [MatTableModule],
+  imports: [MatTableModule , CurrencyPipe],
   templateUrl: './dynamic-table-body.component.html',
   styleUrl: './dynamic-table-body.component.scss'
 })

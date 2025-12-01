@@ -1,6 +1,7 @@
 export interface IProduct {
-  name: string;
-  age: number;
-  city: string;
-  price: number;
+    Id: number,
+    name: string,
+    city: string,
+    price: number,
+    category: string[]
 }
