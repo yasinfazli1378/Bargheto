@@ -5,8 +5,7 @@ import { SpinnerService } from '../service/loader.service';
 
 export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, next: HttpHandlerFn): Observable<HttpEvent<any>> => {
   const loader = inject(SpinnerService);
-
-
+loader.show();
   const authReq = 
     req.clone({
       setHeaders: {

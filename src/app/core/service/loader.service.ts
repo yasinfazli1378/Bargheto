@@ -6,5 +6,10 @@ export class SpinnerService {
   readonly loading = this._loading;
 
   show() { this._loading.set(true); }
-  hide() { this._loading.set(false); }
+  hide() { 
+    
+    setTimeout(()=>{
+ this._loading.set(false); 
+    },2000)
+   }
 }
