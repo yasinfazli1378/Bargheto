@@ -55,3 +55,7 @@ body * {
     color: var(--text-color) !important;
 
 }
+
+.mdc-dialog--open .mat-mdc-dialog-surface {
+      background-color: var(--background-color) !important;
+}
