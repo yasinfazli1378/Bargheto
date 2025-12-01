@@ -1,19 +1,21 @@
-import { ChangeDetectionStrategy, Component, computed, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 
 import { DynamicTableContainerComponent } from "../../../../shared/table/components/dynamic-table-container/dynamic-table-container.component";
 import { TableColumn, TableFilter, TableState } from '../../../../shared/table/model/dynamic-table.models';
+import { ProductService } from '../../service/product.service';
+import { IProduct } from '../../model/product.model';
 
 @Component({
   selector: 'app-product-list',
   standalone: true,
   imports: [
     DynamicTableContainerComponent
-],
+  ],
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ProductListComponent  {
+export class ProductListComponent implements OnInit {
 
   columns = signal<TableColumn[]>([
     { field: 'name', title: 'Name' },
@@ -21,20 +23,21 @@ export class ProductListComponent  {
     { field: 'city', title: 'City' },
     { field: 'price', title: 'Price' }
   ]);
+  data = signal<IProduct[]>([])
 
- cities = ['Tehran', 'Shiraz', 'Mashhad', 'Isfahan', 'Tabriz', 'Qom', 'Kerman'];
+  productService = inject(ProductService)
 
 
-data = signal(
-  Array.from({ length: 100 }, (_, i) => ({
-    name: `User${i + 1}`,
-    age: Math.floor(Math.random() * 50) + 18,       // Age 18–67
-    city: this.cities[Math.floor(Math.random() * this.cities.length)],
-    price: parseFloat((Math.random() * 1000 + 100).toFixed(2)) // Price 100.00–1100.00
-  }))
-);
+  ngOnInit(): void {
+    this.productService.getAllProducts().pipe().subscribe({
+      next: (res: IProduct[]) => {
+        this.data.set(res);
+      }
+    })
+  }
 
-state = signal<TableState>({
+
+  state = signal<TableState>({
     pageIndex: 0,
     pageSize: 5,
     filter: '',
@@ -44,7 +47,7 @@ state = signal<TableState>({
 
 
 
- filteredData = computed(() => {
+  filteredData = computed(() => {
     let rows = this.data();
 
     // filtering
@@ -81,6 +84,6 @@ state = signal<TableState>({
   }
 
   updateStateSort(sort: any) {
-       this.state.update(s => ({ ...s, ...sort }));
+    this.state.update(s => ({ ...s, ...sort }));
   }
 }

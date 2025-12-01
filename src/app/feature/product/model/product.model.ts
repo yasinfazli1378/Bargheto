@@ -1,7 +1,6 @@
 export interface IProduct {
-  id: number;
-  title: string;
+  name: string;
+  age: number;
+  city: string;
   price: number;
-  description: string;
-  category: string;
 }
