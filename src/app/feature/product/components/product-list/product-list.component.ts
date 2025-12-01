@@ -6,6 +6,8 @@ import { DynamicTableContainerComponent } from '../../../../shared/table/compone
 import { TableColumn, TableState } from '../../../../shared/table/model/dynamic-table.models';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ThemeService } from '../../../../core/service/theme.service';
+import { MatDialog } from '@angular/material/dialog';
+import { ProductDetailComponent } from '../product-detail/product-detail.component';
 
 @Component({
   selector: 'app-product-list',
@@ -36,6 +38,7 @@ export class ProductListComponent {
  
   themeService = inject(ThemeService);
   private productService = inject(ProductService);
+  private dialog = inject(MatDialog)
 
   private data$ = this.productService.getAllProducts().pipe(shareReplay(1));
   data = toSignal<IProduct[], IProduct[]>(this.data$, { initialValue: [] });
@@ -78,6 +81,10 @@ export class ProductListComponent {
   }
 
   openDetails(detail:IProduct){
-    debugger
+    this.dialog.open(ProductDetailComponent, {
+      width: '70dvw',
+      disableClose: false,
+      data: { product: detail }
+    })
   }
 }
